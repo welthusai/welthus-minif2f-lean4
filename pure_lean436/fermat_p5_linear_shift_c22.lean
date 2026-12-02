@@ -1,0 +1,10 @@
+theorem fermat_p5_linear_shift_c22 (n : Nat) : ((n + 22) ^ 5) % 5 = (n + 22) % 5 := by
+  have hpow : (n + 22) ^ 5 = (n + 22) * (n + 22) * (n + 22) * (n + 22) * (n + 22) := by grind
+  rw [hpow]
+  have hm : ((n + 22) * (n + 22) * (n + 22) * (n + 22) * (n + 22)) % 5 =
+      (((n + 22) % 5) * ((n + 22) % 5) * ((n + 22) % 5) * ((n + 22) % 5) * ((n + 22) % 5)) % 5 := by
+    simp [Nat.mul_mod]
+  rw [hm]
+  have hlt : (n + 22) % 5 < 5 := Nat.mod_lt (n + 22) (by decide)
+  match (n + 22) % 5, hlt with
+  | 0, _ => decide | 1, _ => decide | 2, _ => decide | 3, _ => decide | 4, _ => decide
